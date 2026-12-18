@@ -1,6 +1,11 @@
 package com.example.myapplication;
 
+import android.graphics.Color;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -8,7 +13,12 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
+
 public class MainActivity extends AppCompatActivity {
+    ListView ListViewPrezenty;
+    ArrayList<String> prezenty;
+    ArrayAdapter<String>arrayAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -20,6 +30,23 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        prezenty = new ArrayList<>();
+        prezenty.add("Klocki");
+        prezenty.add("Perfumy");
+        prezenty.add("Skarpetki");
+        arrayAdapter = new ArrayAdapter<>(MainActivity.this, android.R.layout.simple_list_item_1, prezenty);
+        ListViewPrezenty =  findViewById(R.id.ListViewPrezenty);
+        ListViewPrezenty.setAdapter(arrayAdapter);
+        ListViewPrezenty.setOnItemClickListener(
+                new AdapterView.OnItemClickListener() {
+                    @Override
+                    public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+                        view.setBackgroundColor(Color.GRAY);
+                        prezenty.remove(i);
+                        arrayAdapter.notifyDataSetChanged();
+                    }
+                }
+        );
 
     }
 }
