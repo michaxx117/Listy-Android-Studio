@@ -5,6 +5,8 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ListView;
 
 import androidx.activity.EdgeToEdge;
@@ -19,6 +21,8 @@ public class MainActivity extends AppCompatActivity {
     ListView ListViewPrezenty;
     ArrayList<String> prezenty;
     ArrayAdapter<String>arrayAdapter;
+    EditText editTextPrezenty;
+    Button buttonDodaj;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +40,8 @@ public class MainActivity extends AppCompatActivity {
         prezenty.add("Skarpetki");
         arrayAdapter = new ArrayAdapter<>(MainActivity.this, android.R.layout.simple_list_item_1, prezenty);
         ListViewPrezenty =  findViewById(R.id.ListViewPrezenty);
+        editTextPrezenty = findViewById(R.id.editTextPrezent);
+        buttonDodaj = findViewById(R.id.button);
         ListViewPrezenty.setAdapter(arrayAdapter);
         ListViewPrezenty.setOnItemClickListener(
                 new AdapterView.OnItemClickListener() {
@@ -47,6 +53,17 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }
         );
+        buttonDodaj.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        String prezent = editTextPrezenty.getText().toString();
+                        prezenty.add(prezent);
+                        arrayAdapter.notifyDataSetChanged();
+                    }
+                }
+        );
+
 
     }
 }
